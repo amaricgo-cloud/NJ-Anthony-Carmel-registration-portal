@@ -1,0 +1,36 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Numerologist frontend (localhost:8000)",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "python -m http.server 8000 --bind 127.0.0.1 --directory \"${workspaceFolder}\"",
+      "serverReadyAction": {
+        "pattern": "Serving HTTP on .* port 8000",
+        "uriFormat": "http://127.0.0.1:8000/frontend.html",
+        "action": "openExternally"
+      }
+    },
+    {
+      "name": "Numerologist backend & admin (localhost:3000)",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npm start --prefix \"${workspaceFolder}/backend\"",
+      "serverReadyAction": {
+        "pattern": "Admin portal available at http://127\\.0\\.0\\.1:3000/admin",
+        "uriFormat": "http://127.0.0.1:3000/admin",
+        "action": "openExternally"
+      }
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Start Frontend (8000) + Backend (3000)",
+      "configurations": [
+        "Numerologist backend & admin (localhost:3000)",
+        "Numerologist frontend (localhost:8000)"
+      ]
+    }
+  ]
+}
